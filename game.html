@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة الدرس — منصة نغم التعليمية</title>
+<meta name="theme-color" content="#0E6B5B">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/game.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <span class="logo">ن</span>
+      <span class="brand-t"><strong data-name>منصة نغم التعليمية</strong><small data-grade>الصف الأول الابتدائي</small></span>
+    </a>
+    <a class="top-btn" href="search.html" aria-label="بحث">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <a class="back" href="index.html" id="backLink">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    <span id="backText">كل المواد</span>
+  </a>
+
+  <section class="hero" style="padding:10px 0 4px">
+    <span class="eyebrow" id="eyebrow">لعبة قصيرة</span>
+    <h1 id="gameTitle" style="font-size:24px">لعبة الدرس</h1>
+    <p id="gameSub">٣ أسئلة على الدرس، بنقاط ونجوم.</p>
+  </section>
+
+  <div id="gameRoot" style="margin-top:16px"></div>
+  <div id="hubRoot"></div>
+
+  <footer class="foot">
+    <p><strong data-name>منصة نغم التعليمية</strong> — اللعبة بتشتغل من غير إنترنت، والنجوم بتتحفظ على نفس الموبايل.</p>
+  </footer>
+
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/game-engine.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var id = params.get("id");
+  var subjId = params.get("subject");
+  var gameRoot = document.getElementById("gameRoot");
+  var hubRoot = document.getElementById("hubRoot");
+  var backLink = document.getElementById("backLink");
+  var backText = document.getElementById("backText");
+  function ar(n) { return NaghamGame.ar(n); }
+  function findLesson(x) { for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === x) return LESSONS[i]; return null; }
+  function findSubject(x) { for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === x) return SUBJECTS[i]; return null; }
+
+  function playLesson(lesson) {
+    var s = findSubject(lesson.subject) || SUBJECTS[0];
+    var game = window.GAMES[lesson.id];
+    var mine = LESSONS.filter(function (l) { return l.subject === lesson.subject && !l.soon; });
+    var idx = mine.indexOf(lesson);
+    var nextLesson = (idx > -1 && idx < mine.length - 1) ? mine[idx + 1] : null;
+
+    document.title = "لعبة " + lesson.title + " — " + PLATFORM.name;
+    document.getElementById("eyebrow").textContent = s.name;
+    document.getElementById("gameTitle").textContent = lesson.title;
+    document.getElementById("gameSub").textContent = (game ? game.title : "لعبة الدرس") + " · " + ar(game ? game.qs.length : 3) + " أسئلة";
+    backLink.href = "subject.html?id=" + s.id;
+    backText.textContent = "كل دروس " + s.name;
+
+    NaghamGame.mount(gameRoot, {
+      lesson: lesson, game: game, next: nextLesson,
+      backHref: "subject.html?id=" + s.id, backText: "كل دروس " + s.name
+    });
+  }
+
+  function hub(onlySubject) {
+    var subs = onlySubject ? [findSubject(onlySubject)] : SUBJECTS;
+    document.title = "ألعاب الدروس — " + PLATFORM.name;
+    document.getElementById("eyebrow").textContent = "ألعاب الدروس";
+    document.getElementById("gameTitle").textContent = onlySubject ? ("ألعاب " + (findSubject(onlySubject) || {}).name) : "اختار درس والعب";
+    document.getElementById("gameSub").textContent = "لعبة قصيرة بعد كل درس — ٣ أسئلة بتقيس إن الطفل فهم الدرس.";
+    backText.textContent = "كل المواد";
+
+    var html = "";
+    subs.forEach(function (s) {
+      if (!s) return;
+      var list = LESSONS.filter(function (l) { return l.subject === s.id && window.GAMES[l.id]; });
+      if (!list.length) return;
+      html += '<div class="sec"><h2>' + s.name + '</h2><span class="sec-note">' + ar(list.length) + ' ألعاب</span></div><div class="list">';
+      list.forEach(function (l, i) {
+        var st = NaghamGame.stars(l.id);
+        var badge = st > 0 ? '<span class="badge gold">⭐ ' + ar(st) + '</span>' : '<span class="go">‹</span>';
+        html += '<a class="row' + (st > 0 ? ' done' : '') + '" href="game.html?id=' + l.id + '">' +
+          '<span class="n" style="background:' + s.soft + ';color:' + s.color + '">' + ar(i + 1) + '</span>' +
+          '<span class="b"><strong>' + l.title + '</strong><small>' + window.GAMES[l.id].title + '</small></span>' +
+          badge + '</a>';
+      });
+      html += '</div>';
+    });
+    hubRoot.innerHTML = html;
+  }
+
+  if (id && findLesson(id)) playLesson(findLesson(id));
+  else hub(subjId);
+})();
+</script>
+</body>
+</html>
