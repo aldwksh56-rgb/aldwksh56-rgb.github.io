@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفوف والمسارات — منصة نغم التعليمية</title>
+<meta name="description" content="الصفوف المتاحة والمسارات: مواد عربي ومواد لغات.">
+<meta name="theme-color" content="#0F1216">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="grades">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="logo">ن</span>
+      <span class="brand-t"><strong data-name>منصة نغم التعليمية</strong><small data-grade>الصف الأول الابتدائي</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="subjects.html">المواد</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="questions.html">بنك الأسئلة</a>
+      <a href="reviews.html">المراجعات</a>
+      <a href="schedule.html">الجداول</a>
+      <a href="games.html">الألعاب</a>
+      <a href="progress.html">تقدّمي</a>
+      <a href="sections.html">كل الأقسام</a>
+      <a href="about.html">عن المنصة</a>
+    </nav>
+    <a class="icon-btn" href="search.html" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="sec" style="margin-top:6px"><h2>الصفوف</h2><span class="sec-note" id="gCount"></span></div>
+  <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">المنصة مبنية على صفوف، وكل صف بتبقى له مواده ودروسه لوحده. دلوقتي مفتوح الصف الأول الابتدائي.</p>
+  <div id="gradesList"></div>
+  <div class="sec"><h2>المسارات</h2><span class="sec-note">إزاي المواد متقسّمة</span></div>
+  <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">المواد مقسومة مجموعتين، عشان الطالب يلاقي اللي بيدرسه بالعربي واللي بيدرسه بالإنجليزي من غير ما يدوّر.</p>
+  <div id="tracksList"></div>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div><h4>التعلّم</h4>
+        <a href="subjects.html">المواد والمناهج</a>
+        <a href="lessons.html">كل الدروس</a>
+        <a href="grades.html">الصفوف والمسارات</a>
+        <a href="reviews.html">المراجعات والملخصات</a>
+      </div>
+      <div><h4>التدريب</h4>
+        <a href="questions.html">بنك الأسئلة</a>
+        <a href="games.html">التدريبات والألعاب</a>
+        <a href="progress.html">تقدّمي</a>
+        <a href="certificate.html">شهادة التقدّم</a>
+      </div>
+      <div><h4>مساعدة</h4>
+        <a href="study.html">دليل المذاكرة</a>
+        <a href="faq.html">أسئلة شائعة</a>
+        <a href="parents.html">دليل ولي الأمر</a>
+        <a href="schedule.html">الجداول والمواعيد</a>
+      </div>
+      <div><h4>المنصة</h4>
+        <a href="sections.html">كل الأقسام</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="search.html">بحث</a>
+      </div>
+    </div>
+    <p class="foot-note"><strong data-name>منصة نغم التعليمية</strong> — نسخة تجريبية. المحتوى <span data-free>مجاني مؤقتًا</span>. المنصة بتشتغل على أي موبايل من غير تحميل تطبيق، والتقدّم بيتحفظ على الجهاز نفسه.</p>
+  </footer>
+
+</main>
+
+<nav class="tabbar" aria-label="التنقل السريع">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>
+  <a class="tab" href="subjects.html"><svg viewBox="0 0 24 24"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg><span>المواد</span></a>
+  <a class="tab" href="lessons.html"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>الدروس</span></a>
+  <a class="tab" href="progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدّمي</span></a>
+  <a class="tab" href="sections.html"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>المزيد</span></a>
+</nav>
+
+<script src="assets/data.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -25,7 +25,9 @@
     notes:'<path d="M6 4h9l4 4v12H6z"/><path d="M9 12h6M9 16h4"/>',
     cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     chart:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
-    info:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>'
+    info:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
+    grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    award:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>'
   };
   function ic(n, cls) { return '<svg viewBox="0 0 24 24" class="' + (cls || "") + '">' + (ICONS[n] || "") + "</svg>"; }
 
@@ -101,19 +103,10 @@
 
     $("homeLessons").innerHTML = allLessons().slice(0, 5).map(lessonRow).join("");
 
-    var tiles = [
-      { href: "questions.html", icon: "bank", t: "بنك الأسئلة", s: "كل أسئلة التدريبات" },
-      { href: "reviews.html", icon: "notes", t: "المراجعات والملخصات", s: "قريبًا", soon: true },
-      { href: "schedule.html", icon: "cal", t: "الجداول والمواعيد", s: "قريبًا", soon: true },
-      { href: "games.html", icon: "star", t: "التدريبات", s: ar(gameCount()) + " تدريب قصير" },
-      { href: "progress.html", icon: "chart", t: "تقدّمي", s: ar(totalStars()) + " درس خلصته" },
-      { href: "about.html", icon: "info", t: "عن المنصة", s: "إزاي بتحسب وتترتّب" }
-    ];
-    $("sectionsGrid").innerHTML = tiles.map(function (x) {
-      return '<a class="tile' + (x.soon ? " soon" : "") + '" href="' + x.href + '">' +
-        '<span class="t-ic">' + ic(x.icon) + "</span><strong>" + x.t + "</strong><small>" + x.s + "</small>" +
-        (x.soon ? '<span class="t-tag">قريبًا</span>' : "") + "</a>";
-    }).join("");
+    var flat = [];
+    catalogue().forEach(function (g) { flat = flat.concat(g.items); });
+    var tiles = flat.filter(function (x) { return x.href !== "search.html"; }).slice(0, 8);
+    $("sectionsGrid").innerHTML = tiles.map(tileHtml).join("");
   }
 
   /* ---------- المواد ---------- */
@@ -361,13 +354,92 @@
     if (start) document.title = "بحث: " + start + " — " + PLATFORM.name;
   }
 
+  function tileHtml(x) {
+    return '<a class="tile' + (x.soon ? " soon" : "") + '" href="' + x.href + '">' +
+      '<span class="t-ic">' + ic(x.icon) + "</span><strong>" + x.t + "</strong><small>" + x.s + "</small>" +
+      (x.soon ? '<span class="t-tag">قريبًا</span>' : "") + "</a>";
+  }
+  function catalogue() {
+    return [
+      { t: "التعلّم", items: [
+        { href: "subjects.html", icon: "grid", t: "المواد والمناهج", s: ar(SUBJECTS.length) + " مواد · عربي ولغات" },
+        { href: "lessons.html", icon: "book", t: "كل الدروس", s: ar(allLessons().length) + " درس بالترتيب" },
+        { href: "grades.html", icon: "chart", t: "الصفوف والمسارات", s: "الصفوف المتاحة والمسارات" },
+        { href: "reviews.html", icon: "notes", t: "المراجعات والملخصات", s: "قريبًا", soon: true }
+      ] },
+      { t: "التدريب والتقييم", items: [
+        { href: "questions.html", icon: "bank", t: "بنك الأسئلة", s: "كل أسئلة التدريبات" },
+        { href: "games.html", icon: "star", t: "التدريبات والألعاب", s: ar(gameCount()) + " تدريب قصير" },
+        { href: "progress.html", icon: "chart", t: "تقدّمي", s: ar(totalStars()) + " درس خلصته" },
+        { href: "certificate.html", icon: "award", t: "شهادة التقدّم", s: "تطبعها بعد ما يخلص" }
+      ] },
+      { t: "المتابعة والمساعدة", items: [
+        { href: "schedule.html", icon: "cal", t: "الجداول والمواعيد", s: "قريبًا", soon: true },
+        { href: "study.html", icon: "info", t: "دليل المذاكرة", s: "٧ نصايح عملية" },
+        { href: "faq.html", icon: "info", t: "أسئلة شائعة", s: "أهم اللي بيتسأل" },
+        { href: "parents.html", icon: "info", t: "دليل ولي الأمر", s: "إزاي تتابع التقدّم" }
+      ] },
+      { t: "المنصة", items: [
+        { href: "about.html", icon: "info", t: "عن المنصة", s: "إزاي بتحسب وتترتّب" },
+        { href: "search.html", icon: "search", t: "بحث", s: "دوّر على درس" }
+      ] }
+    ];
+  }
+  function initSections() {
+    var host = $("sectionsAll"); if (!host) return;
+    host.innerHTML = catalogue().map(function (g) {
+      return '<div class="sec"><h2>' + g.t + '</h2><span class="sec-note">' + ar(g.items.length) + ' أقسام</span></div>' +
+        '<div class="grid">' + g.items.map(tileHtml).join("") + "</div>";
+    }).join("");
+  }
+  function initGrades() {
+    var host = $("gradesList");
+    if (host) {
+      host.innerHTML = GRADES.map(function (x) {
+        return '<div class="g-row"><span class="g-ic">' + ic("book") + '</span><span class="g-t"><strong>' + esc(x.name) + '</strong><small>' +
+          (x.current ? ar(SUBJECTS.length) + " مواد · " + ar(allLessons().length) + " درس" : "لسه مش مفتوح") +
+          '</small></span><span class="tag ' + (x.current ? "on" : "soon") + '">' + (x.current ? "مفتوح" : "قريبًا") + "</span></div>";
+      }).join("");
+      if ($("gCount")) $("gCount").textContent = ar(GRADES.length) + " صف";
+    }
+    var tl = $("tracksList");
+    if (tl) {
+      tl.innerHTML = TRACKS.map(function (tr) {
+        var names = tr.subjects.map(function (id) { var sb = subjectById(id); return sb ? sb.name : ""; }).join(" · ");
+        var n = tr.subjects.reduce(function (a, id) { return a + lessonsOf(id).length; }, 0);
+        return '<a class="g-row" href="subjects.html"><span class="g-ic">' + ic("grid") + '</span><span class="g-t"><strong>' + esc(tr.name) +
+          '</strong><small>' + esc(names) + " · " + ar(n) + ' درس</small></span><span class="chip">' + esc(tr.hint) + "</span></a>";
+      }).join("");
+    }
+  }
+  function initCertificate() {
+    var host = $("certRoot"); if (!host) return;
+    var NKEY = "nagham.name.v1", inp = $("certName");
+    function getName() { try { return localStorage.getItem(NKEY) || ""; } catch (e) { return ""; } }
+    function setName(v) { try { localStorage.setItem(NKEY, v); } catch (e) {} }
+    function draw() {
+      var done = totalStars(), all = allLessons().length;
+      var d = new Date();
+      var date = ar(d.getDate()) + " / " + ar(d.getMonth() + 1) + " / " + ar(d.getFullYear());
+      var nm = getName().trim();
+      host.innerHTML = '<div class="cert"><div class="c-badge">' + ic("award") + "</div>" +
+        '<h3>شهادة تقدّم</h3><div class="c-name">' + esc(nm || "اسم الطالب") + "</div>" +
+        '<p class="c-line">أتمّ <span class="c-big">' + ar(done) + " من " + ar(all) + "</span> درس في " + esc(PLATFORM.grade) + "</p>" +
+        '<p class="c-line">' + esc(PLATFORM.name) + " · " + esc(PLATFORM.term) + "</p>" +
+        '<div class="c-foot"><span>' + date + "</span><span>" + (all && done >= all ? "المنهج كامل" : "كمّل للآخر") + "</span></div></div>";
+    }
+    if (inp) { inp.value = getName(); inp.addEventListener("input", function () { setName(inp.value); draw(); }); }
+    var pb = $("certPrint"); if (pb) pb.addEventListener("click", function () { window.print(); });
+    draw();
+  }
+
   /* ---------- تشغيل ---------- */
   function boot() {
     [].forEach.call(document.querySelectorAll("[data-name]"), function (el) { el.textContent = PLATFORM.name; });
     [].forEach.call(document.querySelectorAll("[data-grade]"), function (el) { el.textContent = PLATFORM.grade; });
     [].forEach.call(document.querySelectorAll("[data-free]"), function (el) { el.textContent = PLATFORM.freeNote; });
     initHome(); initSubjects(); initLessons(); initQuestions(); initProgress();
-    initSubject(); initLesson(); initGamesHub(); wireSearch();
+    initSubject(); initLesson(); initGamesHub(); initSections(); initGrades(); initCertificate(); wireSearch();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

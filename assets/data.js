@@ -25,10 +25,10 @@ const TRACKS = [
 ];
 
 const SUBJECTS = [
-  { id:"arabic", name:"اللغة العربية", hint:"الحروف والقراءة", color:"#0E6B5B", soft:"#E6F0EB", icon:"pen" },
-  { id:"english", name:"English", hint:"الحروف والكلمات", color:"#2C5F8A", soft:"#E7EEF6", icon:"globe" },
-  { id:"math", name:"الحساب", hint:"الأرقام والعدّ", color:"#B4661F", soft:"#F8EDE2", icon:"calc" },
-  { id:"quran", name:"القرآن الكريم", hint:"تلاوة وحفظ", color:"#5B4B8A", soft:"#EEEAF6", icon:"book" }
+  { id:"arabic", name:"اللغة العربية", hint:"الحروف والقراءة", color:"#C9A25E", soft:"#2A2318", icon:"pen" },
+  { id:"english", name:"English", hint:"الحروف والكلمات", color:"#6E9BD1", soft:"#1B2634", icon:"globe" },
+  { id:"math", name:"الحساب", hint:"الأرقام والعدّ", color:"#D79A6A", soft:"#2A211A", icon:"calc" },
+  { id:"quran", name:"القرآن الكريم", hint:"تلاوة وحفظ", color:"#A38BBE", soft:"#241F2E", icon:"book" }
 ];
 
 const LESSONS = [

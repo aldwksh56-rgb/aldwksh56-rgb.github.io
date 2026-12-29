@@ -6,11 +6,11 @@
    =========================================================== */
 
 .ng-app{
-  --ng-ink:#1B2430; --ng-muted:#7A8794; --ng-line:#E8E3D9;
-  --ng-surface:#FFFFFF; --ng-tray:#F4F1EA;
-  --ng-brand:#26456E; --ng-brand-soft:#E7ECF3;
-  --ng-accent:#26456E; --ng-accent-soft:#E7ECF3;
-  --ng-good:#4A6B57; --ng-bad:#A6483F; --ng-gold:#A8823F;
+  --ng-ink:#F1EDE4; --ng-muted:#98A4B2; --ng-line:#2A313C;
+  --ng-surface:#1A2029; --ng-tray:#141920;
+  --ng-brand:#3C6BA8; --ng-brand-soft:#1E2B3C;
+  --ng-accent:#3C6BA8; --ng-accent-soft:#1E2B3C;
+  --ng-good:#7BA98D; --ng-bad:#D2796C; --ng-gold:#C9A25E;
   font-family:'Cairo','Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;
   color:var(--ng-ink); direction:rtl;
   -webkit-text-size-adjust:100%;
@@ -63,7 +63,7 @@
 .ng-opt:active{transform:scale(.97)}
 .ng-opt.ng-letter{font-size:34px;padding:10px}
 .ng-opt.ng-word{font-size:19px}
-.ng-opt.right{background:var(--ng-brand-soft);border-color:#A9BAD3;color:var(--ng-brand)}
+.ng-opt.right{background:var(--ng-brand-soft);border-color:#3B5A82;color:var(--ng-brand)}
 .ng-opt.wrong{background:#F8E9E7;border-color:#E2B4AE;color:var(--ng-bad)}
 .ng-opt:disabled{cursor:default}
 .ng-shake{animation:ng-shake .35s}
@@ -89,7 +89,7 @@
   align-content:center;justify-content:center;gap:5px;
 }
 .ng-panel span{font-size:30px;line-height:1.2}
-.ng-panel.right{background:var(--ng-brand-soft);border-color:#A9BAD3}
+.ng-panel.right{background:var(--ng-brand-soft);border-color:#3B5A82}
 .ng-panel.wrong{background:#F8E9E7;border-color:#E2B4AE}
 .ng-equal{
   font-family:inherit;margin-top:10px;width:100%;font-size:16px;font-weight:700;
@@ -110,7 +110,7 @@
   display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--ng-muted);
   padding:8px 12px;
 }
-.ng-slot.full{border-style:solid;border-color:#A9BAD3;background:var(--ng-brand-soft);color:var(--ng-brand)}
+.ng-slot.full{border-style:solid;border-color:#3B5A82;background:var(--ng-brand-soft);color:var(--ng-brand)}
 
 .ng-match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .ng-col{display:grid;gap:8px}
@@ -120,7 +120,7 @@
   min-height:58px;color:var(--ng-ink);
 }
 .ng-mitem.sel{border-color:var(--ng-accent);background:var(--ng-accent-soft);color:var(--ng-accent)}
-.ng-mitem.matched{border-color:#A9BAD3;background:var(--ng-brand-soft);color:var(--ng-brand);opacity:.75}
+.ng-mitem.matched{border-color:#3B5A82;background:var(--ng-brand-soft);color:var(--ng-brand);opacity:.75}
 .ng-mitem.matched::after{content:" ✓"}
 
 .ng-fb{text-align:center;font-size:15px;font-weight:700;min-height:26px;padding-top:10px;color:var(--ng-good)}
