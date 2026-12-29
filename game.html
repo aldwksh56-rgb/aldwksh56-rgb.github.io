@@ -89,5 +89,34 @@
 <script src="assets/data.js"></script>
 <script src="assets/games.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/game-engine.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var id = params.get("id");
+  if (!id) { location.replace("games.html"); return; }
+  var lesson = null;
+  for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) lesson = LESSONS[i];
+  if (!lesson) { location.replace("games.html"); return; }
+  var s = SUBJECTS.filter(function (x) { return x.id === lesson.subject; })[0] || SUBJECTS[0];
+  var game = window.GAMES[lesson.id];
+  var mine = LESSONS.filter(function (l) { return l.subject === lesson.subject && !l.soon; });
+  var idx = mine.indexOf(lesson);
+  var next = (idx > -1 && idx < mine.length - 1) ? mine[idx + 1] : null;
+
+  document.title = "تدريب " + lesson.title + " — " + PLATFORM.name;
+  document.getElementById("eyebrow").textContent = s.name;
+  document.getElementById("gameTitle").textContent = lesson.title;
+  document.getElementById("gameSub").textContent = (game ? game.title : "تدريب الدرس") + " · " + NaghamGame.ar(game ? game.qs.length : 3) + " أسئلة";
+  var bl = document.getElementById("backLink"), bt = document.getElementById("backText");
+  if (bl) bl.href = "subject.html?id=" + s.id;
+  if (bt) bt.textContent = "كل دروس " + s.name;
+
+  NaghamGame.mount(document.getElementById("gameRoot"), {
+    lesson: lesson, game: game, next: next,
+    backHref: "subject.html?id=" + s.id, backText: "كل دروس " + s.name
+  });
+})();
+</script>
 </body>
 </html>
