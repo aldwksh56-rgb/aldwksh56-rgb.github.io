@@ -68,7 +68,7 @@
       var subs = t.subjects.map(subjectById).filter(Boolean);
       if (!subs.length) return "";
       return '<section style="margin-top:22px">' +
-        '<div class="sec" style="margin:0 0 12px"><h2 style="font-size:17px">' + t.name + '</h2><span class="sec-note">' + t.hint + " · " + ar(subs.length) + ' مواد</span></div>' +
+        '<div class="sec" style="margin:0 0 12px"><h2>' + t.name + '</h2><span class="sec-note">' + t.hint + " · " + ar(subs.length) + ' مواد</span></div>' +
         '<div class="subs">' + subs.map(subCard).join("") + "</div></section>";
     }).join("");
   }
@@ -134,7 +134,7 @@
         if (l.subject !== cur) {
           cur = l.subject; n = 0;
           var s = subjectById(l.subject);
-          out += '<div class="sec" style="margin:18px 0 10px"><h2 style="font-size:16px;color:' + s.color + '">' + s.name + "</h2></div>";
+          out += '<div class="sec lvl2" style="margin:18px 0 10px"><h2>' + s.name + "</h2></div>";
         }
         n++;
         out += lessonRow(l, n);
@@ -184,7 +184,7 @@
       var out = "";
       lessonsOf(state).forEach(function (l) {
         var g = GAMES[l.id]; if (!g) return;
-        out += '<div class="sec" style="margin:20px 0 10px"><h2 style="font-size:15.5px">' + l.title + "</h2><span class=\"sec-note\">" + ar(g.qs.length) + " أسئلة</span></div>";
+        out += '<div class="sec lvl2" style="margin:20px 0 10px"><h2>' + l.title + "</h2><span class=\"sec-note\">" + ar(g.qs.length) + " أسئلة</span></div>";
         g.qs.forEach(function (s, i) {
           var ans = answerText(s), os = opts(s);
           out += '<details class="q"><summary><span class="q-n">' + ar(i + 1) + "</span><span>" + esc(s.q || "كام الناتج؟") + "</span></summary>" +
@@ -314,7 +314,7 @@
     SUBJECTS.forEach(function (s) {
       var list = lessonsOf(s.id).filter(function (l) { return GAMES && GAMES[l.id]; });
       if (!list.length) return;
-      html += '<div class="sec" style="margin:24px 0 10px"><h2 style="font-size:16.5px;color:' + s.color + '">' + s.name + '</h2><span class="sec-note">' + ar(list.length) + ' تدريب</span></div><div class="list">';
+      html += '<div class="sec lvl2" style="margin:24px 0 10px"><h2>' + s.name + '</h2><span class="sec-note">' + ar(list.length) + ' تدريب</span></div><div class="list">';
       list.forEach(function (l, i) {
         var st = starsOf(l.id);
         var badge = st > 0 ? '<span class="badge gold">⭐ ' + ar(st) + "</span>" : '<span class="go">‹</span>';
