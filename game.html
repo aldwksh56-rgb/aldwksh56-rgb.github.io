@@ -3,113 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لعبة الدرس — منصة نغم التعليمية</title>
-<meta name="theme-color" content="#0E6B5B">
+<title>تدريب الدرس — منصة نغم التعليمية</title>
+<meta name="description" content="تدريب قصير بعد الدرس: ٣ أسئلة ونجوم.">
+<meta name="theme-color" content="#26456E">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/game.css">
 </head>
-<body>
+<body data-page="game">
 
-<header class="top">
-  <div class="top-in">
+<header class="nav">
+  <div class="nav-in">
     <a class="brand" href="index.html">
       <span class="logo">ن</span>
       <span class="brand-t"><strong data-name>منصة نغم التعليمية</strong><small data-grade>الصف الأول الابتدائي</small></span>
     </a>
-    <a class="top-btn" href="search.html" aria-label="بحث">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-    </a>
+    <nav class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="subjects.html">المواد</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="questions.html">بنك الأسئلة</a>
+      <a href="reviews.html">المراجعات</a>
+      <a href="schedule.html">الجداول</a>
+      <a href="games.html">الألعاب</a>
+      <a href="progress.html">تقدّمي</a>
+      <a href="about.html">عن المنصة</a>
+    </nav>
+    <a class="icon-btn" href="search.html" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></a>
   </div>
 </header>
 
 <main class="wrap">
 
-  <a class="back" href="index.html" id="backLink">
+  <a class="back" href="games.html" id="backLink">
     <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-    <span id="backText">كل المواد</span>
+    <span id="backText">كل التدريبات</span>
   </a>
-
-  <section class="hero" style="padding:10px 0 4px">
-    <span class="eyebrow" id="eyebrow">لعبة قصيرة</span>
-    <h1 id="gameTitle" style="font-size:24px">لعبة الدرس</h1>
+  <section class="hero" style="padding:0 0 2px">
+    <span class="eyebrow" id="eyebrow">تدريب قصير</span>
+    <h1 id="gameTitle" style="font-size:23px">تدريب الدرس</h1>
     <p id="gameSub">٣ أسئلة على الدرس، بنقاط ونجوم.</p>
   </section>
-
-  <div id="gameRoot" style="margin-top:16px"></div>
+  <div id="gameRoot" style="margin-top:18px"></div>
   <div id="hubRoot"></div>
 
   <footer class="foot">
-    <p><strong data-name>منصة نغم التعليمية</strong> — اللعبة بتشتغل من غير إنترنت، والنجوم بتتحفظ على نفس الموبايل.</p>
+    <p><strong data-name>منصة نغم التعليمية</strong> — نسخة تجريبية. المحتوى <span data-free>مجاني مؤقتًا</span>. المنصة بتشتغل على أي موبايل من غير تحميل تطبيق، والتقدّم بيتحفظ على نفس الجهاز.</p>
   </footer>
 
 </main>
 
+<nav class="tabbar" aria-label="التنقل السريع">
+  <a class="tab" href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>
+  <a class="tab" href="subjects.html"><svg viewBox="0 0 24 24"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg><span>المواد</span></a>
+  <a class="tab" href="lessons.html"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>الدروس</span></a>
+  <a class="tab" href="games.html"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg><span>الألعاب</span></a>
+  <a class="tab" href="progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدّمي</span></a>
+</nav>
+
 <script src="assets/data.js"></script>
 <script src="assets/games.js"></script>
-<script src="assets/game-engine.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/game-engine.js"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
   var id = params.get("id");
-  var subjId = params.get("subject");
-  var gameRoot = document.getElementById("gameRoot");
-  var hubRoot = document.getElementById("hubRoot");
-  var backLink = document.getElementById("backLink");
-  var backText = document.getElementById("backText");
-  function ar(n) { return NaghamGame.ar(n); }
-  function findLesson(x) { for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === x) return LESSONS[i]; return null; }
-  function findSubject(x) { for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === x) return SUBJECTS[i]; return null; }
+  if (!id) { location.replace("games.html"); return; }
+  var lesson = null;
+  for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) lesson = LESSONS[i];
+  if (!lesson) { location.replace("games.html"); return; }
+  var s = SUBJECTS.filter(function (x) { return x.id === lesson.subject; })[0] || SUBJECTS[0];
+  var game = window.GAMES[lesson.id];
+  var mine = LESSONS.filter(function (l) { return l.subject === lesson.subject && !l.soon; });
+  var idx = mine.indexOf(lesson);
+  var next = (idx > -1 && idx < mine.length - 1) ? mine[idx + 1] : null;
 
-  function playLesson(lesson) {
-    var s = findSubject(lesson.subject) || SUBJECTS[0];
-    var game = window.GAMES[lesson.id];
-    var mine = LESSONS.filter(function (l) { return l.subject === lesson.subject && !l.soon; });
-    var idx = mine.indexOf(lesson);
-    var nextLesson = (idx > -1 && idx < mine.length - 1) ? mine[idx + 1] : null;
+  document.title = "تدريب " + lesson.title + " — " + PLATFORM.name;
+  document.getElementById("eyebrow").textContent = s.name;
+  document.getElementById("gameTitle").textContent = lesson.title;
+  document.getElementById("gameSub").textContent = (game ? game.title : "تدريب الدرس") + " · " + NaghamGame.ar(game ? game.qs.length : 3) + " أسئلة";
+  var bl = document.getElementById("backLink"), bt = document.getElementById("backText");
+  if (bl) bl.href = "subject.html?id=" + s.id;
+  if (bt) bt.textContent = "كل دروس " + s.name;
 
-    document.title = "لعبة " + lesson.title + " — " + PLATFORM.name;
-    document.getElementById("eyebrow").textContent = s.name;
-    document.getElementById("gameTitle").textContent = lesson.title;
-    document.getElementById("gameSub").textContent = (game ? game.title : "لعبة الدرس") + " · " + ar(game ? game.qs.length : 3) + " أسئلة";
-    backLink.href = "subject.html?id=" + s.id;
-    backText.textContent = "كل دروس " + s.name;
-
-    NaghamGame.mount(gameRoot, {
-      lesson: lesson, game: game, next: nextLesson,
-      backHref: "subject.html?id=" + s.id, backText: "كل دروس " + s.name
-    });
-  }
-
-  function hub(onlySubject) {
-    var subs = onlySubject ? [findSubject(onlySubject)] : SUBJECTS;
-    document.title = "ألعاب الدروس — " + PLATFORM.name;
-    document.getElementById("eyebrow").textContent = "ألعاب الدروس";
-    document.getElementById("gameTitle").textContent = onlySubject ? ("ألعاب " + (findSubject(onlySubject) || {}).name) : "اختار درس والعب";
-    document.getElementById("gameSub").textContent = "لعبة قصيرة بعد كل درس — ٣ أسئلة بتقيس إن الطفل فهم الدرس.";
-    backText.textContent = "كل المواد";
-
-    var html = "";
-    subs.forEach(function (s) {
-      if (!s) return;
-      var list = LESSONS.filter(function (l) { return l.subject === s.id && window.GAMES[l.id]; });
-      if (!list.length) return;
-      html += '<div class="sec"><h2>' + s.name + '</h2><span class="sec-note">' + ar(list.length) + ' ألعاب</span></div><div class="list">';
-      list.forEach(function (l, i) {
-        var st = NaghamGame.stars(l.id);
-        var badge = st > 0 ? '<span class="badge gold">⭐ ' + ar(st) + '</span>' : '<span class="go">‹</span>';
-        html += '<a class="row' + (st > 0 ? ' done' : '') + '" href="game.html?id=' + l.id + '">' +
-          '<span class="n" style="background:' + s.soft + ';color:' + s.color + '">' + ar(i + 1) + '</span>' +
-          '<span class="b"><strong>' + l.title + '</strong><small>' + window.GAMES[l.id].title + '</small></span>' +
-          badge + '</a>';
-      });
-      html += '</div>';
-    });
-    hubRoot.innerHTML = html;
-  }
-
-  if (id && findLesson(id)) playLesson(findLesson(id));
-  else hub(subjId);
+  NaghamGame.mount(document.getElementById("gameRoot"), {
+    lesson: lesson, game: game, next: next,
+    backHref: "subject.html?id=" + s.id, backText: "كل دروس " + s.name
+  });
 })();
 </script>
 </body>

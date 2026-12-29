@@ -3,25 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة نغم التعليمية — درس، لعبة، وتقدّم</title>
-<meta name="description" content="دروس مرتبة على المنهج، مع لعبة قصيرة بعد كل درس، وتقدّم بيتحفظ لوحده.">
-<meta name="theme-color" content="#0E6B5B">
+<title>منصة نغم التعليمية — المنهج مرتّب درس ورا درس</title>
+<meta name="description" content="دروس الصف الأول الابتدائي مرتّبة على المنهج، مواد عربي ومواد لغات، مع تدريب قصير بعد كل درس.">
+<meta name="theme-color" content="#26456E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="home">
 
-<header class="top">
-  <div class="top-in">
+<header class="nav">
+  <div class="nav-in">
     <a class="brand" href="index.html">
       <span class="logo">ن</span>
-      <span class="brand-t">
-        <strong data-name>منصة نغم التعليمية</strong>
-        <small data-grade>الصف الأول الابتدائي</small>
-      </span>
+      <span class="brand-t"><strong data-name>منصة نغم التعليمية</strong><small data-grade>الصف الأول الابتدائي</small></span>
     </a>
-    <a class="top-btn" href="search.html" aria-label="بحث">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="on">الرئيسية</a>
+      <a href="subjects.html">المواد</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="questions.html">بنك الأسئلة</a>
+      <a href="reviews.html">المراجعات</a>
+      <a href="schedule.html">الجداول</a>
+      <a href="games.html">الألعاب</a>
+      <a href="progress.html">تقدّمي</a>
+      <a href="about.html">عن المنصة</a>
+    </nav>
+    <a class="icon-btn" href="search.html" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></a>
   </div>
 </header>
 
@@ -29,48 +35,45 @@
 
   <section class="hero">
     <span class="eyebrow">الصف الأول الابتدائي · الترم الأول</span>
-    <h1>الدرس، وبعده <em>لعبة</em> تخلّيه يفتكر</h1>
-    <p>كل درس في المنهج مرتّب بالترتيب الصح، وبعده لعبة قصيرة من ٣ أسئلة بتقيس إن الطفل فهم فعلًا. النجوم بتتحفظ لوحدها، فتقدر تكمّل من حيث وقفت في أي وقت.</p>
+    <h1>منهجك كله مرتّب، درس ورا درس</h1>
+    <p>دروس مقسومة على مواد عربي ومواد لغات، بنفس ترتيب المنهج، ومع كل درس تدريب قصير يتأكد إن الطفل فهم. اختار المادة وابدأ.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="subject.html?id=arabic">ابدأ من أول درس
+      <a class="btn primary" href="subjects.html">شوف المواد
         <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
       </a>
-      <a class="btn" href="game.html">فهرس الألعاب</a>
+      <a class="btn" href="lessons.html">كل الدروس</a>
     </div>
     <div class="stats">
       <span class="stat"><b id="statLessons">٠</b><span>درس</span></span>
-      <span class="stat"><b id="statGames">٠</b><span>لعبة</span></span>
       <span class="stat"><b id="statSubjects">٠</b><span>مواد</span></span>
+      <span class="stat"><b id="statGames">٠</b><span>تدريب</span></span>
     </div>
   </section>
 
   <div id="continueBox"></div>
 
-  <section class="search">
-    <div class="search-box">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-      <input id="q" type="search" placeholder="دوّر على درس أو مادة… مثلاً: حرف، جمع، Hello" autocomplete="off">
-    </div>
-    <div class="results" id="results"></div>
-  </section>
+  <div class="sec"><h2>المواد</h2><a href="subjects.html">كل المواد ‹</a></div>
+  <div id="homeSubs"></div>
 
-  <div id="tracks"></div>
+  <div class="sec"><h2>ابدأ من أول الدروس</h2><a href="lessons.html">كل الدروس ‹</a></div>
+  <div class="list" id="homeLessons"></div>
 
-  <section>
-    <div class="sec"><h2>إزاي المنصة بتشتغل</h2></div>
-    <div class="list">
-      <div class="row"><span class="n">١</span><span class="b"><strong>اختار المادة والدرس</strong><small>الدروس مرتّبة بنفس ترتيب المنهج</small></span></div>
-      <div class="row"><span class="n">٢</span><span class="b"><strong>اتفرّج على الدرس مع طفلك</strong><small>شرح قصير، وثلاث حاجات بيتعلمها في الدرس</small></span></div>
-      <div class="row"><span class="n">٣</span><span class="b"><strong>بعد الدرس، العب اللعبة</strong><small>٣ أسئلة على الدرس نفسه · نجمة لكل سؤال</small></span></div>
-    </div>
-  </section>
+  <div class="sec"><h2>أقسام المنصة</h2></div>
+  <div class="grid" id="sectionsGrid"></div>
 
   <footer class="foot">
-    <p><strong data-name>منصة نغم التعليمية</strong> — نسخة تجريبية. المحتوى <span data-free>مجاني مؤقتًا</span>.</p>
-    <p>المنصة بتشتغل على أي موبايل من غير تحميل تطبيق، والتقدّم بيتحفظ على نفس الجهاز.</p>
+    <p><strong data-name>منصة نغم التعليمية</strong> — نسخة تجريبية. المحتوى <span data-free>مجاني مؤقتًا</span>. المنصة بتشتغل على أي موبايل من غير تحميل تطبيق، والتقدّم بيتحفظ على نفس الجهاز.</p>
   </footer>
 
 </main>
+
+<nav class="tabbar" aria-label="التنقل السريع">
+  <a class="tab on" href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>
+  <a class="tab" href="subjects.html"><svg viewBox="0 0 24 24"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg><span>المواد</span></a>
+  <a class="tab" href="lessons.html"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>الدروس</span></a>
+  <a class="tab" href="games.html"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg><span>الألعاب</span></a>
+  <a class="tab" href="progress.html"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>تقدّمي</span></a>
+</nav>
 
 <script src="assets/data.js"></script>
 <script src="assets/games.js"></script>
